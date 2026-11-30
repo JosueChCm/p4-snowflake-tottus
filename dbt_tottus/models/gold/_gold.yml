@@ -100,6 +100,22 @@ models:
               field: fecha_sk
       - name: producto_sk
         data_tests:
+          - not_null
           - relationships:
               to: ref('dim_producto')
               field: producto_sk
+      - name: sucursal_sk
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sucursal')
+              field: sucursal_sk
+      - name: canal
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Tienda', 'WhatsApp']
+      - name: cantidad
+        data_tests: [not_null]
+      - name: monto_estimado
+        data_tests: [not_null]
