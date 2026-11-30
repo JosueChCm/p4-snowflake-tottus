@@ -142,3 +142,22 @@ models:
     columns:
       - name: id_devolucion
         data_tests: [unique, not_null]
+      - name: canal
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Tienda', 'WhatsApp']
+      - name: id_venta
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_ventas')
+              field: id_venta
+      - name: id_producto
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_productos')
+              field: id_producto
+      - name: cantidad
+        data_tests: [not_null]
